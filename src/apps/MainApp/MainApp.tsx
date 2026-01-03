@@ -11,26 +11,19 @@ import {
   GroupListPage,
 } from "src/pages";
 import { Provider, useDispatch } from "react-redux";
-import { store } from "../../redux/store";
-import { setContacts } from "../../redux/slices/contactsSlice";
-import { setFavoriteContacts } from "../../redux/slices/favoriteContactsSplice";
-import { setGroupContacts } from "../../redux/slices/groupContactsSlice";
-import { DATA_CONTACT, DATA_GROUP_CONTACT } from "src/__data__";
+import { AppDispatch, store } from "../../redux/store";
+import {
+  loadContacts,
+  loadGroupContacts,
+  loadFavoriteContacts,
+} from "src/redux/actions";
 
 const MainAppContainer = () => {
-  const dispatch = useDispatch();
-
+  const dispatch = useDispatch<AppDispatch>();
   useEffect(() => {
-    dispatch(setContacts(DATA_CONTACT));
-    dispatch(
-      setFavoriteContacts([
-        DATA_CONTACT[0].id,
-        DATA_CONTACT[1].id,
-        DATA_CONTACT[2].id,
-        DATA_CONTACT[3].id,
-      ])
-    );
-    dispatch(setGroupContacts(DATA_GROUP_CONTACT));
+    dispatch(loadContacts());
+    dispatch(loadGroupContacts());
+    dispatch(loadFavoriteContacts());
   }, [dispatch]);
 
   return (

@@ -21,3 +21,4 @@ const groupContactsSlice = createSlice({
 
 export const { setGroupContacts } = groupContactsSlice.actions;
 export default groupContactsSlice.reducer;
+export { groupContactsSlice };

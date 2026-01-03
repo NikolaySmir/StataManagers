@@ -21,3 +21,4 @@ const contactsSlice = createSlice({
 
 export const { setContacts } = contactsSlice.actions;
 export default contactsSlice.reducer;
+export { contactsSlice };
