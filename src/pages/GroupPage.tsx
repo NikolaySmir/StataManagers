@@ -15,12 +15,8 @@ import { RootState } from "src/redux/store";
 export const GroupPage = memo(() => {
   const { groupId } = useParams<{ groupId: string }>();
 
-  const contacts = useSelector(
-    (state: RootState) => state.contactsState.contacts
-  );
-  const groups = useSelector(
-    (state: RootState) => state.groupContactsState.groupContacts
-  );
+  const contacts = useSelector((state: RootState) => state.contacts);
+  const groups = useSelector((state: RootState) => state.groupContacts);
 
   const [contactsInGroup, setContactsInGroup] = useState<ContactDto[]>([]);
   const [groupContacts, setGroupContacts] = useState<

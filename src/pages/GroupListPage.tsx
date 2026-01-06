@@ -7,7 +7,7 @@ import { RootState } from "src/redux/store";
 // export const GroupListPage: React.FC = () => {
 export const GroupListPage = memo(() => {
   const groupContactsState = useSelector(
-    (state: RootState) => state.groupContactsState.groupContacts
+    (state: RootState) => state.groupContacts
   );
 
   return (

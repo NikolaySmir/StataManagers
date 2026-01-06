@@ -6,11 +6,9 @@ import { useSelector } from "react-redux";
 import { RootState } from "src/redux/store";
 
 export const FavoritListPage = memo(() => {
-  const contacts = useSelector(
-    (state: RootState) => state.contactsState.contacts
-  );
+  const contacts = useSelector((state: RootState) => state.contacts);
   const favoriteContacts = useSelector(
-    (state: RootState) => state.favoriteContactsState.favoriteContacts
+    (state: RootState) => state.favoriteContacts
   );
   const [filteredContacts, setFilteredContacts] = useState<ContactDto[]>([]);
 

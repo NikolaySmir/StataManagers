@@ -5,14 +5,12 @@ import { FilterForm, FilterFormValues } from "src/components/FilterForm";
 import { ContactDto } from "src/types/dto/ContactDto";
 import { useSelector } from "react-redux";
 import { RootState } from "src/redux/store";
+import { Contact } from "src/types/data";
 
 export const ContactListPage = memo(() => {
-  const contacts = useSelector(
-    (state: RootState) => state.contactsState.contacts
-  );
-  const groupContacts = useSelector(
-    (state: RootState) => state.groupContactsState.groupContacts
-  );
+  const contacts = useSelector((state: RootState) => state.contacts);
+  const groupContacts = useSelector((state: RootState) => state.groupContacts);
+
   const [filteredContacts, setFilteredContacts] = React.useState<ContactDto[]>(
     []
   );
@@ -22,7 +20,7 @@ export const ContactListPage = memo(() => {
   }, [contacts]);
 
   const onSubmit = (fv: Partial<FilterFormValues>) => {
-    const newFiltered = contacts.filter((contact) => {
+    const newFiltered = contacts.filter((contact: Contact) => {
       if (fv.name && !contact.name.includes(fv.name)) return false;
       return true;
     });

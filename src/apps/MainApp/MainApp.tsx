@@ -14,9 +14,9 @@ import { Provider, useDispatch } from "react-redux";
 import { AppDispatch, store } from "../../redux/store";
 import {
   loadContacts,
-  loadGroupContacts,
   loadFavoriteContacts,
-} from "src/redux/actions";
+  loadGroupContacts,
+} from "src/redux/thunks";
 
 const MainAppContainer = () => {
   const dispatch = useDispatch<AppDispatch>();

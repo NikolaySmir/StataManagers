@@ -1,15 +1,22 @@
-import { configureStore } from "@reduxjs/toolkit";
-import contactsReducer from "./slices/contactsSlice";
-import groupContactsReducer from "./slices/groupContactsSlice";
-import favoriteContactsReducer from "./slices/favoriteContactsSplice";
+import { createStore, combineReducers, applyMiddleware } from "redux";
+import { thunk, ThunkDispatch } from "redux-thunk";
+import { Action } from "redux";
+import { contactsReducer } from "./reducers/contactsReducer";
+import { favoriteContactsReducer } from "./reducers/favoriteContactsReducer";
+import { groupContactsReducer } from "./reducers/groupContactsReducer";
 
-export const store = configureStore({
-  reducer: {
-    contactsState: contactsReducer,
-    favoriteContactsState: favoriteContactsReducer,
-    groupContactsState: groupContactsReducer,
-  },
+const rootReducer = combineReducers({
+  contacts: contactsReducer,
+  favoriteContacts: favoriteContactsReducer,
+  groupContacts: groupContactsReducer,
 });
 
-export type RootState = ReturnType<typeof store.getState>;
-export type AppDispatch = typeof store.dispatch;
+export const store = createStore(
+  rootReducer,
+  undefined,
+  applyMiddleware(thunk)
+);
+
+export type RootState = ReturnType<typeof rootReducer>;
+export type AppDispatch = ThunkDispatch<RootState, unknown, Action<string>>;
+export default store;

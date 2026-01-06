@@ -11,9 +11,7 @@ export const ContactPage = memo(() => {
   const { contactId } = useParams<{ contactId: string }>();
   const [contact, setContact] = useState<ContactDto | undefined>(undefined);
 
-  const contactsState = useSelector(
-    (state: RootState) => state.contactsState.contacts
-  );
+  const contactsState = useSelector((state: RootState) => state.contacts);
 
   useEffect(() => {
     if (contactsState && contactId) {
