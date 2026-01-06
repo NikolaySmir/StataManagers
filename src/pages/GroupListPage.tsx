@@ -1,12 +1,18 @@
-import React, {memo} from 'react';
-import {CommonPageProps} from './types';
-import {Col, Row} from 'react-bootstrap';
-import {GroupContactsCard} from 'src/components/GroupContactsCard';
+import React, { memo } from "react";
+import { useSelector } from "react-redux";
+import { Col, Row } from "react-bootstrap";
+import { GroupContactsCard } from "src/components/GroupContactsCard";
+import { RootState } from "src/redux/store";
 
-export const GroupListPage = memo<CommonPageProps>(({contactsState, groupContactsState}) => {
+// export const GroupListPage: React.FC = () => {
+export const GroupListPage = memo(() => {
+  const groupContactsState = useSelector(
+    (state: RootState) => state.groupContacts
+  );
+
   return (
     <Row xxl={4}>
-      {groupContactsState[0].map((groupContacts) => (
+      {groupContactsState.map((groupContacts) => (
         <Col key={groupContacts.id}>
           <GroupContactsCard groupContacts={groupContacts} withLink />
         </Col>

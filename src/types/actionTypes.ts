@@ -1,0 +1,8 @@
+export const SET_CONTACTS = "SET_CONTACTS";
+export const SET_FAVORITE_CONTACTS = "SET_FAVORITE_CONTACTS";
+export const SET_GROUP_CONTACTS = "SET_GROUP_CONTACTS";
+
+export type ActionTypes =
+  | typeof SET_CONTACTS
+  | typeof SET_FAVORITE_CONTACTS
+  | typeof SET_GROUP_CONTACTS;
