@@ -12,17 +12,15 @@ import {
 } from "src/pages";
 import { Provider, useDispatch } from "react-redux";
 import { AppDispatch, store } from "../../redux/store";
-import {
-  loadContacts,
-  loadGroupContacts,
-  loadFavoriteContacts,
-} from "src/redux/actions";
+import { loadFavoriteContacts } from "src/redux/actions";
+import { fetchContacts } from "src/redux/slices/contactsSlice";
+import { fetchContactsGroups } from "src/redux/slices/groupContactsSlice";
 
 const MainAppContainer = () => {
   const dispatch = useDispatch<AppDispatch>();
   useEffect(() => {
-    dispatch(loadContacts());
-    dispatch(loadGroupContacts());
+    dispatch(fetchContacts());
+    dispatch(fetchContactsGroups());
     dispatch(loadFavoriteContacts());
   }, [dispatch]);
 
