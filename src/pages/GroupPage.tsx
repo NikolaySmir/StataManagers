@@ -1,31 +1,38 @@
-import React, {memo, useEffect, useState} from 'react';
-import {CommonPageProps} from './types';
-import {Col, Row} from 'react-bootstrap';
-import {useParams} from 'react-router-dom';
-import {ContactDto} from 'src/types/dto/ContactDto';
-import {GroupContactsDto} from 'src/types/dto/GroupContactsDto';
-import {GroupContactsCard} from 'src/components/GroupContactsCard';
-import {Empty} from 'src/components/Empty';
-import {ContactCard} from 'src/components/ContactCard';
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { Col, Row } from "react-bootstrap";
+import { ContactDto } from "src/types/dto/ContactDto";
+import { GroupContactsDto } from "src/types/dto/GroupContactsDto";
+import { GroupContactsCard } from "src/components/GroupContactsCard";
+import { ContactCard } from "src/components/ContactCard";
+import { Empty } from "src/components/Empty";
+import { observer } from "mobx-react-lite";
+import { contactsStore } from "src/stores/ContactsStore";
+import { contactsGroupStore } from "src/stores/ContactsGroupStore";
 
-export const GroupPage = memo<CommonPageProps>(({
-  contactsState,
-  groupContactsState
-}) => {
-  const {groupId} = useParams<{ groupId: string }>();
-  const [contacts, setContacts] = useState<ContactDto[]>([]);
-  const [groupContacts, setGroupContacts] = useState<GroupContactsDto>();
+export const GroupPage = observer(() => {
+  const { groupId } = useParams<{ groupId: string }>();
+
+  const contacts = contactsStore.contacts;
+  const groups = contactsGroupStore.contactsGroup;
+  const [contactsInGroup, setContactsInGroup] = useState<ContactDto[]>([]);
+  const [groupContacts, setGroupContacts] = useState<
+    GroupContactsDto | undefined
+  >(undefined);
 
   useEffect(() => {
-    const findGroup = groupContactsState[0].find(({id}) => id === groupId);
+    const findGroup = groups.find(({ id }) => id === groupId);
     setGroupContacts(findGroup);
-    setContacts(() => {
-      if (findGroup) {
-        return contactsState[0].filter(({id}) => findGroup.contactIds.includes(id))
-      }
-      return [];
-    });
-  }, [groupId]);
+
+    if (findGroup && contacts) {
+      const filteredContacts = contacts.filter(({ id }) =>
+        findGroup.contactIds.includes(id)
+      );
+      setContactsInGroup(filteredContacts);
+    } else {
+      setContactsInGroup([]);
+    }
+  }, [groupId, contacts, groups]);
 
   return (
     <Row className="g-4">
@@ -40,7 +47,7 @@ export const GroupPage = memo<CommonPageProps>(({
           </Col>
           <Col>
             <Row xxl={4} className="g-4">
-              {contacts.map((contact) => (
+              {contactsInGroup.map((contact) => (
                 <Col key={contact.id}>
                   <ContactCard contact={contact} withLink />
                 </Col>
@@ -48,7 +55,9 @@ export const GroupPage = memo<CommonPageProps>(({
             </Row>
           </Col>
         </>
-      ) : <Empty />}
+      ) : (
+        <Empty />
+      )}
     </Row>
   );
 });
