@@ -1,17 +1,14 @@
-import React, { memo, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Col, Row } from "react-bootstrap";
 import { ContactCard } from "src/components/ContactCard";
 import { ContactDto } from "src/types/dto/ContactDto";
-import { useSelector } from "react-redux";
-import { RootState } from "src/redux/store";
+import { observer } from "mobx-react-lite";
+import { contactsStore } from "src/stores/ContactsStore";
+import { favoriteContactsStore } from "src/stores/ContactsFavoriteStore";
 
-export const FavoritListPage = memo(() => {
-  const contacts = useSelector(
-    (state: RootState) => state.contactsState.contacts
-  );
-  const favoriteContacts = useSelector(
-    (state: RootState) => state.favoriteContactsState.favoriteContacts
-  );
+export const FavoritListPage = observer(() => {
+  const contacts = contactsStore.contacts;
+  const favoriteContacts = favoriteContactsStore.favoriteIds;
   const [filteredContacts, setFilteredContacts] = useState<ContactDto[]>([]);
 
   useEffect(() => {

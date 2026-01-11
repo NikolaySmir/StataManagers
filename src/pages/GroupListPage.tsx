@@ -1,14 +1,11 @@
-import React, { memo } from "react";
-import { useSelector } from "react-redux";
+import React from "react";
 import { Col, Row } from "react-bootstrap";
 import { GroupContactsCard } from "src/components/GroupContactsCard";
-import { RootState } from "src/redux/store";
+import { observer } from "mobx-react-lite";
+import { contactsGroupStore } from "src/stores/ContactsGroupStore";
 
-// export const GroupListPage: React.FC = () => {
-export const GroupListPage = memo(() => {
-  const groupContactsState = useSelector(
-    (state: RootState) => state.groupContactsState.groupContacts
-  );
+export const GroupListPage = observer(() => {
+  const groupContactsState = contactsGroupStore.contactsGroup;
 
   return (
     <Row xxl={4}>

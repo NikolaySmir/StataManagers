@@ -1,19 +1,17 @@
-import React, { memo, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Col, Row } from "react-bootstrap";
 import { useParams } from "react-router-dom";
-import { useSelector } from "react-redux";
-import { RootState } from "src/redux/store";
 import { ContactDto } from "src/types/dto/ContactDto";
 import { ContactCard } from "src/components/ContactCard";
 import { Empty } from "src/components/Empty";
+import { observer } from "mobx-react-lite";
+import { contactsStore } from "src/stores/ContactsStore";
 
-export const ContactPage = memo(() => {
+export const ContactPage = observer(() => {
   const { contactId } = useParams<{ contactId: string }>();
   const [contact, setContact] = useState<ContactDto | undefined>(undefined);
 
-  const contactsState = useSelector(
-    (state: RootState) => state.contactsState.contacts
-  );
+  const contactsState = contactsStore.contacts;
 
   useEffect(() => {
     if (contactsState && contactId) {

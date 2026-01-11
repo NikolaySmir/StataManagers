@@ -10,19 +10,16 @@ import {
   FavoritListPage,
   GroupListPage,
 } from "src/pages";
-import { Provider, useDispatch } from "react-redux";
-import { AppDispatch, store } from "../../redux/store";
-import { loadFavoriteContacts } from "src/redux/actions";
-import { fetchContacts } from "src/redux/slices/contactsSlice";
-import { fetchContactsGroups } from "src/redux/slices/groupContactsSlice";
+import { contactsStore } from "src/stores/ContactsStore";
+import { contactsGroupStore } from "src/stores/ContactsGroupStore";
+import { favoriteContactsStore } from "src/stores/ContactsFavoriteStore";
 
 const MainAppContainer = () => {
-  const dispatch = useDispatch<AppDispatch>();
   useEffect(() => {
-    dispatch(fetchContacts());
-    dispatch(fetchContactsGroups());
-    dispatch(loadFavoriteContacts());
-  }, [dispatch]);
+    contactsStore.fetchContacts();
+    contactsGroupStore.fetchContactsGroup();
+    favoriteContactsStore.feachFavoriteContacts();
+  }, []);
 
   return (
     <ThemeProvider
@@ -49,8 +46,4 @@ const MainAppContainer = () => {
   );
 };
 
-export const MainApp = () => (
-  <Provider store={store}>
-    <MainAppContainer />
-  </Provider>
-);
+export const MainApp = () => <MainAppContainer />;

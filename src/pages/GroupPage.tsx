@@ -1,27 +1,20 @@
-import React, { memo, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Col, Row } from "react-bootstrap";
-
 import { ContactDto } from "src/types/dto/ContactDto";
 import { GroupContactsDto } from "src/types/dto/GroupContactsDto";
-
 import { GroupContactsCard } from "src/components/GroupContactsCard";
 import { ContactCard } from "src/components/ContactCard";
 import { Empty } from "src/components/Empty";
+import { observer } from "mobx-react-lite";
+import { contactsStore } from "src/stores/ContactsStore";
+import { contactsGroupStore } from "src/stores/ContactsGroupStore";
 
-import { useSelector } from "react-redux";
-import { RootState } from "src/redux/store";
-
-export const GroupPage = memo(() => {
+export const GroupPage = observer(() => {
   const { groupId } = useParams<{ groupId: string }>();
 
-  const contacts = useSelector(
-    (state: RootState) => state.contactsState.contacts
-  );
-  const groups = useSelector(
-    (state: RootState) => state.groupContactsState.groupContacts
-  );
-
+  const contacts = contactsStore.contacts;
+  const groups = contactsGroupStore.contactsGroup;
   const [contactsInGroup, setContactsInGroup] = useState<ContactDto[]>([]);
   const [groupContacts, setGroupContacts] = useState<
     GroupContactsDto | undefined

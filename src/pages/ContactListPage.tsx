@@ -1,18 +1,15 @@
-import React, { memo } from "react";
+import React from "react";
 import { Row, Col } from "react-bootstrap";
 import { ContactCard } from "src/components/ContactCard";
 import { FilterForm, FilterFormValues } from "src/components/FilterForm";
 import { ContactDto } from "src/types/dto/ContactDto";
-import { useSelector } from "react-redux";
-import { RootState } from "src/redux/store";
+import { observer } from "mobx-react-lite";
+import { contactsStore } from "src/stores/ContactsStore";
+import { contactsGroupStore } from "src/stores/ContactsGroupStore";
 
-export const ContactListPage = memo(() => {
-  const contacts = useSelector(
-    (state: RootState) => state.contactsState.contacts
-  );
-  const groupContacts = useSelector(
-    (state: RootState) => state.groupContactsState.groupContacts
-  );
+export const ContactListPage = observer(() => {
+  const contacts = contactsStore.contacts;
+  const groupContacts = contactsGroupStore.contactsGroup;
   const [filteredContacts, setFilteredContacts] = React.useState<ContactDto[]>(
     []
   );
